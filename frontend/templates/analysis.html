@@ -1,0 +1,119 @@
+<div class="page" id="tab-analysis">
+
+    <div class="panel-toolbar">
+        <span class="toolbar-label">Empresas:</span>
+        <button class="count-btn" onclick="removeAnalysisPanel()" title="Eliminar panel">−</button>
+        <span class="count-display" id="analysisCount">1</span>
+        <button class="count-btn" onclick="addAnalysisPanel()" title="Añadir panel">+</button>
+        <button class="panel-btn" onclick="toggleGuide()" id="guideToggleBtn" style="margin-left:auto">▲ Ocultar guía</button>
+    </div>
+
+    <!-- ── Guía de Análisis (IMPLEMENTATION.md) ── -->
+    <div class="analysis-guide" id="analysisGuide">
+        <div class="guide-content">
+
+            <h2 class="guide-title">Guía de Análisis de Empresas</h2>
+            <p class="guide-intro">Siempre que estudiemos una empresa tenemos que comprobar los siguientes factores:</p>
+
+            <ul class="guide-pills">
+                <li>Retorno de patrimonio</li>
+                <li>Solvencia a largo plazo</li>
+                <li>Adquisiciones</li>
+                <li>Recompra de acciones</li>
+                <li>Dividendos</li>
+            </ul>
+
+            <table class="guide-table">
+                <thead>
+                    <tr><th>Condición</th><th>En jerga contable</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rentabilidad</td>
+                        <td>Buscamos empresas con ROE estable y superior al 20% durante los últimos 10 años. En su defecto, ROA estable y superior al 15%.</td>
+                    </tr>
+                    <tr>
+                        <td>Solvencia</td>
+                        <td>Buscamos empresas capaces de saldar su deuda a largo plazo en 4 años o menos. Deuda LP / Beneficio neto ≤ 4.</td>
+                    </tr>
+                    <tr>
+                        <td>Expansión</td>
+                        <td>Buscamos empresas que realicen adquisiciones: revisar Goodwill en Balance Sheet buscando una tendencia alcista.</td>
+                    </tr>
+                    <tr>
+                        <td>Retribución</td>
+                        <td>Recompra de acciones (acciones circulantes decrecientes) y/o dividendos por acción con tendencia creciente.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="guide-cycle-section">
+                <h3 class="guide-subtitle">Ciclo de evaluación</h3>
+                <div class="guide-cycle">
+                    <div class="guide-cycle-item">
+                        <span class="guide-key">ROE</span>
+                        <span class="guide-condition">&gt;20%</span>
+                    </div>
+                    <span class="guide-cycle-sep">→</span>
+                    <div class="guide-cycle-item">
+                        <span class="guide-key">Solvencia LP</span>
+                        <span class="guide-condition">&lt;4 años</span>
+                    </div>
+                    <span class="guide-cycle-sep">→</span>
+                    <div class="guide-cycle-item">
+                        <span class="guide-key">Adquisiciones</span>
+                        <span class="guide-subkey">Goodwill ↑</span>
+                    </div>
+                    <span class="guide-cycle-sep">→</span>
+                    <div class="guide-cycle-item">
+                        <span class="guide-key">Acciones</span>
+                        <span class="guide-subkey">Circulantes ↓</span>
+                    </div>
+                    <span class="guide-cycle-sep">→</span>
+                    <div class="guide-cycle-item">
+                        <span class="guide-key">Dividendos/acción</span>
+                        <span class="guide-subkey">↑</span>
+                    </div>
+                    <span class="guide-cycle-sep">→</span>
+                    <div class="guide-cycle-item">
+                        <span class="guide-key">BPA</span>
+                        <span class="guide-subkey">Beneficio/acción</span>
+                    </div>
+                </div>
+                <p class="guide-note">
+                    Si una empresa recompra <em>acciones</em> pero no paga <em>dividendos</em> → buena.
+                    Si una empresa <em>hace las dos cosas</em> → mejor.
+                </p>
+            </div>
+
+            <div class="guide-formulas">
+                <div class="guide-formula-block">
+                    <div class="guide-formula-title">Solvencia a largo plazo</div>
+                    <code>Balance Sheet → Long Term Debt = X</code>
+                    <code>Income → Net Income = Y</code>
+                    <code>X / Y  (debe ser ≤ 4)</code>
+                </div>
+                <div class="guide-formula-block">
+                    <div class="guide-formula-title">Solvencia a corto plazo</div>
+                    <code>Ratios → Current Ratio</code>
+                </div>
+                <div class="guide-formula-block">
+                    <div class="guide-formula-title">Fondo de comercio</div>
+                    <code>Balance Sheet → Goodwill &amp; Intangibles</code>
+                </div>
+                <div class="guide-formula-block">
+                    <div class="guide-formula-title">Dividendos por acción</div>
+                    <code>Income → Dividend per Share</code>
+                </div>
+                <div class="guide-formula-block">
+                    <div class="guide-formula-title">Acciones en circulación</div>
+                    <code>Income → Shares Outstanding</code>
+                    <span class="guide-formula-hint">Si cada año es menor, mejor.</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="analysis-panels" id="analysisPanels"></div>
+</div>

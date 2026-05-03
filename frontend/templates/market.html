@@ -1,0 +1,56 @@
+<div class="page active" id="tab-market">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-title">📊 Índices <span id="indicesStale" class="stale-badge" style="display:none">stale</span></div>
+            <button class="config-btn" onclick="openSectionConfig('indices')" title="Configurar">⚙</button>
+        </div>
+        <div class="cards-grid" id="indicesGrid">
+            <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+            <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+            <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+        </div>
+
+        <div class="section-header">
+            <div class="section-title">🪙 Crypto <span id="cryptoStale" class="stale-badge" style="display:none">stale</span></div>
+            <button class="config-btn" onclick="openSectionConfig('crypto')" title="Configurar">⚙</button>
+        </div>
+        <div class="cards-grid" id="cryptoGrid">
+            <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+            <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+            <div class="card skeleton skeleton-card"></div>
+        </div>
+
+        <div class="split-row">
+            <div>
+                <div class="section-header">
+                    <div class="section-title">💱 Forex <span id="forexStale" class="stale-badge" style="display:none">stale</span></div>
+                    <button class="config-btn" onclick="openSectionConfig('forex')" title="Configurar">⚙</button>
+                </div>
+                <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;overflow:hidden">
+                    <table class="forex-table">
+                        <thead><tr><th>Par</th><th>Precio</th><th>Cambio</th></tr></thead>
+                        <tbody id="forexBody">
+                            <tr><td colspan="3"><div class="skeleton skeleton-row"></div></td></tr>
+                            <tr><td colspan="3"><div class="skeleton skeleton-row"></div></td></tr>
+                            <tr><td colspan="3"><div class="skeleton skeleton-row"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <div class="section-header">
+                    <div class="section-title">🛢️ Commodities <span id="commoditiesStale" class="stale-badge" style="display:none">stale</span></div>
+                    <button class="config-btn" onclick="openSectionConfig('commodities')" title="Configurar">⚙</button>
+                </div>
+                <div class="cards-grid" id="commoditiesGrid" style="margin-bottom:0">
+                    <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+                    <div class="card skeleton skeleton-card"></div><div class="card skeleton skeleton-card"></div>
+                    <div class="card skeleton skeleton-card"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">Market Dashboard — Yahoo Finance · CoinGecko · NewsAPI / RSS</div>
+    </div>
+</div>

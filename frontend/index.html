@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="topbar-title">Market Dashboard</span>
+        <span class="clock" id="clock"></span>
+    </div>
+    <div class="topbar-right">
+        <span id="marketBadge" class="badge badge-closed">CLOSED</span>
+        <span class="last-updated">Actualizado: <span id="lastUpdated">--</span></span>
+    </div>
+</div>
+
+<!-- Tabs -->
+<nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('market')"   id="tab-btn-market">📊 Mercado</button>
+    <button class="tab-btn"        onclick="switchTab('charts')"   id="tab-btn-charts">📈 Gráficas</button>
+    <button class="tab-btn"        onclick="switchTab('news')"     id="tab-btn-news">📰 Noticias</button>
+    <button class="tab-btn"        onclick="switchTab('analysis')" id="tab-btn-analysis">🔬 Análisis</button>
+</nav>
+
+<div class="pages-wrapper" id="pages-wrapper">
+    <!-- Page templates loaded dynamically by main.js -->
+</div>
+
+<!-- Analyst Modal -->
+<div class="modal-overlay" id="analystModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="analystTitle">Analyst</h2>
+            <button class="modal-close" onclick="closeAnalyst()">&times;</button>
+        </div>
+        <div class="analyst-grid" id="analystContent"><p style="color:#8b949e">Cargando...</p></div>
+    </div>
+</div>
+
+<!-- Section Config Modal -->
+<div class="modal-overlay" id="sectionConfigModal">
+    <div class="modal" style="max-width:540px">
+        <div class="modal-header">
+            <h2 id="cfgTitle">Configurar</h2>
+            <button class="modal-close" onclick="closeSectionConfig()">&times;</button>
+        </div>
+        <div class="config-hint" id="cfgHint"></div>
+        <div class="config-add-row">
+            <input type="text" class="config-input" id="cfgKey"   placeholder="Ticker"  style="flex:0.8">
+            <input type="text" class="config-input" id="cfgValue" placeholder="Nombre"  style="flex:1">
+            <button class="config-add-btn" onclick="addCfgItem()">+ Añadir</button>
+        </div>
+        <div class="config-list" id="cfgList"></div>
+        <div class="config-actions">
+            <button class="config-reset-btn" onclick="resetSectionConfig()">Restaurar predeterminados</button>
+            <button class="config-save-btn"  onclick="saveSectionConfig()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script/main.js"></script>
+</body>
+</html>
