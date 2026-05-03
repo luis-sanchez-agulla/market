@@ -55,3 +55,9 @@ Financials - Income        - Dividend per Share
 Si cada año es menor, mejor, mayor cuestan nuestras acciones.
 
 Financials - Income - Shares Outstanding
+
+# NUEVO -----------------------------
+
+## Truco del almendruco
+
+Truco = (ROE+(1 - (Payout ratio/100)))
